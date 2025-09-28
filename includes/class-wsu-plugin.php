@@ -99,7 +99,6 @@ if ( ! class_exists( 'WSU_Plugin' ) ) {
 		private function includes(): void {
 			require_once WSU_PLUGIN_PATH . 'includes/class-wsu-admin-settings.php';
 			require_once WSU_PLUGIN_PATH . 'includes/class-wsu-stock-monitor.php';
-			require_once WSU_PLUGIN_PATH . 'includes/class-wsu-email-stock-update.php';
 		}
 
 		/**
@@ -124,7 +123,18 @@ if ( ! class_exists( 'WSU_Plugin' ) ) {
 		 * @return array
 		 */
 		public function register_email_class( array $emails ): array {
-			$emails['wsu_stock_update'] = new WSU_Email_Stock_Update( $this );
+			// Ensure WooCommerce email base exists before loading subclass.
+			if ( ! class_exists( 'WC_Email' ) ) {
+				return $emails;
+			}
+
+			if ( ! class_exists( 'WSU_Email_Stock_Update' ) ) {
+				require_once WSU_PLUGIN_PATH . 'includes/class-wsu-email-stock-update.php';
+			}
+
+			if ( class_exists( 'WSU_Email_Stock_Update' ) ) {
+				$emails['wsu_stock_update'] = new WSU_Email_Stock_Update( $this );
+			}
 
 			return $emails;
 		}
