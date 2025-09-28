@@ -39,7 +39,7 @@ if ( ! empty( $context['difference_formatted'] ) ) {
 }
 
 if ( ! empty( $context['current_stock_status'] ) ) {
-	$lines[] = sprintf( /* translators: %s: stock status */ __( 'Statut du stock : %s', 'wsu-stock-notifier' ), wc_get_stock_status_name( $context['current_stock_status'] ) );
+	$lines[] = sprintf( /* translators: %s: stock status */ __( 'Statut du stock : %s', 'wsu-stock-notifier' ), wsu_stock_status_name( $context['current_stock_status'] ) );
 }
 
 if ( ! empty( $context['order_id'] ) ) {

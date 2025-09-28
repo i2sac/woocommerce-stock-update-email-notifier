@@ -121,7 +121,7 @@ $parent_name  = $parent instanceof WC_Product ? $parent->get_name() : '';
 							<?php esc_html_e( 'Statut du stock', 'wsu-stock-notifier' ); ?>
 						</td>
 						<td style="padding: 10px 0; text-align: right; font-weight: 600; color: #111827; font-size: 14px;">
-							<?php echo esc_html( wc_get_stock_status_name( $context['current_stock_status'] ?? 'instock' ) ); ?>
+							<?php echo esc_html( wsu_stock_status_name( $context['current_stock_status'] ?? 'instock' ) ); ?>
 						</td>
 					</tr>
 

@@ -347,3 +347,28 @@ if ( ! function_exists( 'wsu_stock_format_amount' ) ) {
 		return $formatted;
 	}
 }
+
+if ( ! function_exists( 'wsu_stock_status_name' ) ) {
+	/**
+	 * Safe helper to retrieve the human readable stock status label.
+	 *
+	 * @param string|null $status Stock status slug.
+	 *
+	 * @return string
+	 */
+	function wsu_stock_status_name( ?string $status ): string {
+		$status = $status ?: 'instock';
+
+		if ( function_exists( 'wc_get_stock_status_name' ) ) {
+			return wc_get_stock_status_name( $status );
+		}
+
+		$map = array(
+			'instock'     => __( 'In stock', 'woocommerce' ),
+			'outofstock'  => __( 'Out of stock', 'woocommerce' ),
+			'onbackorder' => __( 'On backorder', 'woocommerce' ),
+		);
+
+		return $map[ $status ] ?? ucfirst( str_replace( '_', ' ', $status ) );
+	}
+}
