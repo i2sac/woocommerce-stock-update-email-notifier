@@ -26,14 +26,14 @@ if ( ! class_exists( 'WSU_Plugin' ) ) {
 		 *
 		 * @var WSU_Admin_Settings|null
 		 */
-		private ?WSU_Admin_Settings $admin_settings = null;
+		private $admin_settings = null;
 
 		/**
 		 * Stock monitor handler.
 		 *
 		 * @var WSU_Stock_Monitor|null
 		 */
-		private ?WSU_Stock_Monitor $stock_monitor = null;
+		private $stock_monitor = null;
 
 		/**
 		 * Returns plugin singleton instance.
